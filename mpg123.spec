@@ -39,6 +39,8 @@ BuildRequires:	pkgconfig(sdl2)
 BuildRequires:	pkgconfig(sndio)
 BuildRequires:	pkgconfig(zlib)
 %if %{with compat32}
+# clang -m32 uses the i686 sysroot shipped by this cross compiler.
+BuildRequires:	cross-i686-openmandriva-linux-gnu-clang
 BuildRequires:	libc6
 BuildRequires:	devel(libasound)
 BuildRequires:	devel(libjack)
